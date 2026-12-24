@@ -35,7 +35,8 @@ const nextConfig: NextConfig = {
     // - img-src includes data: for base64-encoded diagrams and blob: for
     //   canvas snapshots; https: covers external avatars/badges in docs content.
     // - connect-src covers the docs search API, GitHub API (for version data),
-    //   and Netlify analytics endpoints.
+    //   raw.githubusercontent.com (for the marketplace registry and item
+    //   downloads), and Netlify analytics endpoints.
     // - worker-src blob: is required by the Mermaid diagram renderer.
     // - frame-ancestors 'none' replaces X-Frame-Options: DENY (equivalent
     //   but CSP-native; X-Frame-Options kept for older browser compat).
@@ -45,7 +46,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.github.com https://www.google-analytics.com",
+      "connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://www.google-analytics.com",
       "worker-src blob:",
       "frame-src 'none'",
       "frame-ancestors 'none'",
